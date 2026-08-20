@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Alumora – Smart Alumni Networking Platform</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      // FIX: sockjs-client jaise libraries browser mein 'global' use karti hain.
+      // Node.js mein 'global' hota hai, browser mein nahi — isliye window ko global bana dete hain.
+      window.global = window.global || window;
+    </script>
+    <script>
+      // Agar koi JS error ho toh white page ki jagah error dikhao (debugging ke liye)
+      window.addEventListener('error', function (e) {
+        var root = document.getElementById('root');
+        if (root && root.children.length === 0) {
+          root.innerHTML = '<div style="padding:24px;font-family:Segoe UI,Arial,sans-serif;background:#fef2f2;border:1px solid #fecaca;border-radius:8px;margin:20px;color:#b91c1c">' +
+            '<b>Frontend error:</b><br>' + (e.message || 'unknown error') +
+            '</div>';
+        }
+      });
+      window.addEventListener('unhandledrejection', function (e) {
+        var root = document.getElementById('root');
+        if (root && root.children.length === 0) {
+          root.innerHTML = '<div style="padding:24px;font-family:Segoe UI,Arial,sans-serif;background:#fef2f2;border:1px solid #fecaca;border-radius:8px;margin:20px;color:#b91c1c">' +
+            '<b>Frontend error:</b><br>' + (e.reason && e.reason.message ? e.reason.message : String(e.reason)) +
+            '</div>';
+        }
+      });
+    </script>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
