@@ -1,0 +1,16 @@
+com\alumora\alumni\controller\InternalAlumniController.class
+com\alumora\alumni\security\JwtAuthFilter.class
+com\alumora\alumni\config\SecurityConfig.class
+com\alumora\alumni\controller\AlumniController.class
+com\alumora\alumni\entity\AlumniProfile$AlumniProfileBuilder.class
+com\alumora\alumni\service\AlumniService.class
+com\alumora\alumni\dto\AlumniProfileDto.class
+com\alumora\alumni\dto\AlumniUpdateRequest.class
+com\alumora\alumni\dto\ProfileSummaryDto.class
+com\alumora\alumni\security\JwtUtil.class
+com\alumora\alumni\entity\AlumniProfile.class
+com\alumora\alumni\config\InternalKeyFilter.class
+com\alumora\alumni\repository\AlumniProfileRepository.class
+com\alumora\alumni\config\DataSeeder.class
+com\alumora\alumni\AlumoraAlumniApplication.class
+com\alumora\alumni\security\SecurityUtil.class

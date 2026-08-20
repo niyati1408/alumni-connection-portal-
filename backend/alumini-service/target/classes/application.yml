@@ -1,0 +1,28 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: alumni-service
+  datasource:
+    url: jdbc:mysql://localhost:3307/alumora_alumni?createDatabaseIfNotExist=true&serverTimezone=UTC
+    username: alumora
+    password: alumora123
+  jpa:
+    hibernate:
+      ddl-auto: update
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+  instance:
+    prefer-ip-address: true
+
+alumora:
+  jwt-secret: Alumora@2024!SuperSecretJwtSigningKey_ChangeMe_InProduction_0123456789ABCDEF
+  internal-key: alumora-internal-7f3k9q-x1
+
+logging:
+  level:
+    com.alumora: info
