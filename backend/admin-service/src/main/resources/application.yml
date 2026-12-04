@@ -1,0 +1,49 @@
+server:
+  port: 8089
+
+spring:
+  application:
+    name: admin-service
+  datasource:
+    url: ${ADMIN_DB_URL:jdbc:mysql://localhost:3306/alumora_admin?createDatabaseIfNotExist=true}
+    username: ${DB_USERNAME:alumora}
+    password: ${DB_PASSWORD:change_me}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka/}
+    fetch-registry: true
+    register-with-eureka: true
+  instance:
+    prefer-ip-address: true
+    ip-address: 127.0.0.1
+
+alumora:
+  internal-api-key: ${INTERNAL_API_KEY:change_me_internal_key}
+  services:
+    auth-url: ${AUTH_SERVICE_URL:http://localhost:8081}
+    alumni-url: ${ALUMNI_SERVICE_URL:http://localhost:8083}
+    event-url: ${EVENT_SERVICE_URL:http://localhost:8087}
+  jwt:
+    public-key: ${JWT_PUBLIC_KEY_PATH:classpath:keys/public_key.pem}
+
+feign:
+  client:
+    config:
+      default:
+        connectTimeout: 3000
+        readTimeout: 5000
+  httpclient:
+    hc5:
+      enabled: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

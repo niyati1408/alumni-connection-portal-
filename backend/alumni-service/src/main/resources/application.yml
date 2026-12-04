@@ -1,0 +1,35 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: alumni-service
+  datasource:
+    url: ${ALUMNI_DB_URL:jdbc:mysql://localhost:3306/alumora_alumni?createDatabaseIfNotExist=true}
+    username: ${DB_USERNAME:alumora}
+    password: ${DB_PASSWORD:change_me}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka/}
+    fetch-registry: true
+    register-with-eureka: true
+  instance:
+    prefer-ip-address: true
+    ip-address: 127.0.0.1
+
+alumora:
+  internal-api-key: ${INTERNAL_API_KEY:change_me_internal_key}
+  jwt:
+    public-key: ${JWT_PUBLIC_KEY_PATH:classpath:keys/public_key.pem}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

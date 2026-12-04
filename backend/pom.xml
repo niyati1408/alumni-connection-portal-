@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.alumora</groupId>
+    <artifactId>backend</artifactId>
+    <version>1.0.0</version>
+    <packaging>pom</packaging>
+    <name>backend</name>
+    <description>ALUMORA Backend Microservices Aggregator</description>
+
+    <modules>
+        <module>admin-service</module>
+        <module>alumni-service</module>
+        <module>api-gateway</module>
+        <module>auth-service</module>
+        <module>chat-service</module>
+        <module>community-service</module>
+        <module>connection-service</module>
+        <module>eureka-server</module>
+        <module>event-service</module>
+        <module>notification-service</module>
+        <module>student-service</module>
+    </modules>
+</project>
