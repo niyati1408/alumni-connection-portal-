@@ -1,0 +1,11 @@
+{
+  "name": "alumora-root",
+  "private": true,
+  "description": "ALUMORA - Gujarat Vidyapith Alumni Platform Root Workspace",
+  "scripts": {
+    "dev": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "preview": "npm --prefix frontend run preview",
+    "lint": "npm --prefix frontend run lint"
+  }
+}
