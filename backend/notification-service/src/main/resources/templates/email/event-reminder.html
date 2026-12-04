@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"/><title>Event reminder</title></head>
+<body style="margin:0;padding:0;background-color:#FAF6F5;font-family:'Open Sans',Arial,sans-serif;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#FAF6F5;padding:32px 16px;">
+  <tr><td align="center">
+    <table role="presentation" width="100%" style="max-width:560px;background-color:#FFFFFF;border:1px solid #DED4C4;border-radius:8px;overflow:hidden;">
+      <tr><td style="background-color:#563828;padding:24px 32px;">
+        <span style="color:#FFFFFF;font-size:20px;font-weight:800;">Alumora</span>
+      </td></tr>
+      <tr><td style="padding:32px;">
+        <span style="display:inline-block;background-color:#CD925F;color:#FFFFFF;font-size:11px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;padding:4px 10px;border-radius:999px;">Starting soon</span>
+        <h1 style="margin:16px 0;color:#1E1E1E;font-size:22px;" th:text="${eventTitle}">Event title</h1>
+        <p style="margin:0 0 20px;color:#504949;font-size:15px;line-height:1.6;">
+          This event starts <strong th:text="${eventDateTimeFormatted}">soon</strong>. Don't forget!
+        </p>
+        <table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="border-radius:4px;background-color:#563828;">
+          <a th:href="${eventUrl}" style="display:inline-block;padding:12px 28px;color:#FFFFFF;font-size:15px;font-weight:600;text-decoration:none;">View event details</a>
+        </td></tr></table>
+      </td></tr>
+      <tr><td style="padding:16px 32px;background-color:#EFE8DD;text-align:center;">
+        <span style="color:#504949;font-size:12px;">© Alumora — you can turn off event reminder emails in your notification preferences.</span>
+      </td></tr>
+    </table>
+  </td></tr>
+</table>
+</body>
+</html>

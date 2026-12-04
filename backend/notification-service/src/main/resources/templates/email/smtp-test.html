@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Alumora - SMTP Connectivity Verification</title>
+</head>
+<body style="margin:0;padding:0;background-color:#FAF6F5;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#FAF6F5;padding:40px 16px;">
+  <tr>
+    <td align="center">
+      <table role="presentation" width="100%" style="max-width:560px;background-color:#FFFFFF;border:1px solid #E8DFD5;border-radius:12px;overflow:hidden;box-shadow:0 4px 16px rgba(86,56,40,0.06);">
+        <!-- Header Banner -->
+        <tr>
+          <td style="background: linear-gradient(135deg, #563828 0%, #3D2619 100%);padding:28px 32px;text-align:left;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+              <tr>
+                <td>
+                  <span style="display:inline-block;background-color:#8B5E3C;color:#FFFFFF;font-weight:bold;font-size:18px;line-height:36px;width:36px;height:36px;text-align:center;border-radius:8px;margin-right:10px;">A</span>
+                  <span style="color:#FFFFFF;font-size:22px;font-weight:800;letter-spacing:0.5px;vertical-align:middle;">ALUMORA</span>
+                </td>
+                <td style="text-align:right;">
+                  <span style="color:#D5C2B1;font-size:12px;font-weight:500;">SMTP Verification</span>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- Body Content -->
+        <tr>
+          <td style="padding:36px 32px;">
+            <div style="display:inline-block;background-color:#EBF5EA;color:#2E7D32;font-size:12px;font-weight:700;letter-spacing:0.5px;padding:4px 12px;border-radius:16px;margin-bottom:16px;">
+              ✓ SMTP TEST SUCCESSFUL
+            </div>
+            <h1 style="margin:0 0 12px;color:#1E1E1E;font-size:22px;font-weight:700;">SMTP Configuration Active</h1>
+            <p style="margin:0 0 20px;color:#504949;font-size:15px;line-height:1.6;">
+              This email confirms that the <strong>Alumora – Alumni Connect Portal</strong> has successfully connected to Gmail SMTP and sent an outbound message.
+            </p>
+
+            <!-- Diagnostic Information Card -->
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#FAF4EE;border:1px solid #DED4C4;border-radius:10px;margin:24px 0;padding:16px;">
+              <tr>
+                <td style="padding:8px 12px;font-size:13px;color:#7A7272;width:35%;">SMTP Host:</td>
+                <td style="padding:8px 12px;font-size:13px;color:#1E1E1E;font-weight:600;"><span th:text="${smtpHost}">smtp.gmail.com</span></td>
+              </tr>
+              <tr>
+                <td style="padding:8px 12px;font-size:13px;color:#7A7272;">SMTP Port:</td>
+                <td style="padding:8px 12px;font-size:13px;color:#1E1E1E;font-weight:600;"><span th:text="${smtpPort}">587</span> (STARTTLS)</td>
+              </tr>
+              <tr>
+                <td style="padding:8px 12px;font-size:13px;color:#7A7272;">Sender Address:</td>
+                <td style="padding:8px 12px;font-size:13px;color:#1E1E1E;font-weight:600;"><span th:text="${smtpEmail}">alumora.connect12@gmail.com</span></td>
+              </tr>
+              <tr>
+                <td style="padding:8px 12px;font-size:13px;color:#7A7272;">Delivered To:</td>
+                <td style="padding:8px 12px;font-size:13px;color:#1E1E1E;font-weight:600;"><span th:text="${recipient}">recipient@example.com</span></td>
+              </tr>
+              <tr>
+                <td style="padding:8px 12px;font-size:13px;color:#7A7272;">Timestamp:</td>
+                <td style="padding:8px 12px;font-size:13px;color:#1E1E1E;font-weight:600;"><span th:text="${timestamp}">2026-10-12</span></td>
+              </tr>
+            </table>
+
+            <!-- Custom Message Section (if provided) -->
+            <div th:if="${customMessage}" style="margin:20px 0;padding:16px;background-color:#F5EFEB;border-left:4px solid #563828;border-radius:4px;">
+              <div style="font-size:12px;color:#8B5E3C;font-weight:700;text-transform:uppercase;margin-bottom:4px;">Test Message:</div>
+              <div style="color:#333333;font-size:14px;line-height:1.5;" th:text="${customMessage}">Test message content</div>
+            </div>
+
+            <p style="margin:24px 0 0;color:#666060;font-size:13px;line-height:1.6;">
+              All transactional email workflows (registration OTP verification, password resets, account verification, and connection updates) are operational.
+            </p>
+          </td>
+        </tr>
+
+        <!-- Footer -->
+        <tr>
+          <td style="padding:20px 32px;background-color:#EFE8DD;text-align:center;border-top:1px solid #DED4C4;">
+            <p style="margin:0 0 4px;color:#504949;font-size:12px;font-weight:600;">Alumora — Smart Alumni Networking Platform</p>
+            <p style="margin:0;color:#7A7272;font-size:11px;">Gujarat Vidyapith • Transactional Email Service</p>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+</body>
+</html>
