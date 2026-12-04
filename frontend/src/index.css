@@ -1,0 +1,135 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Anek+Gujarati:wght@400;500;600;700&display=swap');
+
+/*
+  Alumora Design System — Rooted in Gujarat Vidyapith's warm heritage palette:
+  Terracotta / Warm Earth (#563828), Cream / Sand (#FAF6F5, #EFE8DD),
+  Golden Amber Accent (#CD925F), Olive / Sage Secondary (#9B9F73),
+  and Deep Charcoal Text (#1E1E1E).
+*/
+@theme {
+  --color-primary: #563828;
+  --color-primary-dark: #3e2a1d;
+  --color-primary-light: #734f3c;
+  --color-primary-subtle: #f5ece7;
+  
+  --color-secondary: #9b9f73;
+  --color-secondary-dark: #7b8054;
+  --color-secondary-light: #f3f5eb;
+  
+  --color-accent: #cd925f;
+  --color-accent-dark: #b57a46;
+  --color-accent-light: #fcf4ec;
+  
+  --color-bg: #faf6f5;
+  --color-surface: #ffffff;
+  --color-surface-alt: #f3ede2;
+  --color-surface-hover: #ece3d3;
+  
+  --color-text: #1e1e1e;
+  --color-text-muted: #5c5450;
+  --color-text-subtle: #8a7f79;
+  
+  --color-border: #ded4c4;
+  --color-border-subtle: #eee6d8;
+  --color-border-strong: #c4b59f;
+  
+  --color-success: #4b7a3f;
+  --color-success-light: #eef5ec;
+  --color-warning: #c77d28;
+  --color-warning-light: #fbf2e5;
+  --color-error: #b23b2e;
+  --color-error-light: #fbeeed;
+
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Lora', 'Georgia', serif;
+  --font-display: 'Cinzel', 'Playfair Display', serif;
+  --font-gujarati: 'Anek Gujarati', sans-serif;
+}
+
+:root {
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Gujarat Vidyapith subtle heritage background pattern */
+.bg-heritage-pattern {
+  background-color: #faf6f5;
+  background-image: radial-gradient(#ded4c4 0.75px, transparent 0.75px), radial-gradient(#ded4c4 0.75px, #faf6f5 0.75px);
+  background-size: 30px 30px;
+  background-position: 0 0, 15px 15px;
+}
+
+.bg-radial-glow {
+  background: radial-gradient(circle at 50% 0%, rgba(205, 146, 95, 0.15) 0%, rgba(250, 246, 245, 0) 70%);
+}
+
+.card-warm-shadow {
+  box-shadow: 0 1px 3px rgba(86, 56, 40, 0.04), 0 4px 12px rgba(86, 56, 40, 0.03);
+}
+
+.card-hover-effect {
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.card-hover-effect:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(86, 56, 40, 0.08);
+}
+
+/* Visible focus states */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Custom Scrollbar for chat and dropdowns */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #ded4c4;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #c4b59f;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
