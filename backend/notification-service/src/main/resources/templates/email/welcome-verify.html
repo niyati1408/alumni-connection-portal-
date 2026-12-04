@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"/><title>Verify your Alumora account</title></head>
+<body style="margin:0;padding:0;background-color:#FAF6F5;font-family:'Open Sans',Arial,sans-serif;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#FAF6F5;padding:32px 16px;">
+  <tr><td align="center">
+    <table role="presentation" width="100%" style="max-width:560px;background-color:#FFFFFF;border:1px solid #DED4C4;border-radius:8px;overflow:hidden;">
+      <tr><td style="background-color:#563828;padding:24px 32px;">
+        <span style="color:#FFFFFF;font-size:20px;font-weight:800;">Alumora</span>
+      </td></tr>
+      <tr><td style="padding:32px;">
+        <h1 style="margin:0 0 16px;color:#1E1E1E;font-size:22px;">Welcome, <span th:text="${fullName}">there</span></h1>
+        <p style="margin:0 0 20px;color:#504949;font-size:15px;line-height:1.6;">
+          Thanks for joining Alumora. Please verify your email address to activate your account.
+        </p>
+        <table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="border-radius:4px;background-color:#563828;">
+          <a th:href="${verifyUrl}" style="display:inline-block;padding:12px 28px;color:#FFFFFF;font-size:15px;font-weight:600;text-decoration:none;">Verify email address</a>
+        </td></tr></table>
+        <p style="margin:24px 0 0;color:#504949;font-size:13px;line-height:1.6;">
+          This link expires in 24 hours. If you didn't create an Alumora account, you can safely ignore this email.
+        </p>
+      </td></tr>
+      <tr><td style="padding:16px 32px;background-color:#EFE8DD;text-align:center;">
+        <span style="color:#504949;font-size:12px;">© Alumora — Smart Alumni Networking Platform</span>
+      </td></tr>
+    </table>
+  </td></tr>
+</table>
+</body>
+</html>

@@ -1,0 +1,74 @@
+server:
+  port: 8088
+
+spring:
+  application:
+    name: notification-service
+  datasource:
+    url: ${NOTIFICATION_DB_URL:jdbc:mysql://localhost:3306/alumora_notification?createDatabaseIfNotExist=true}
+    username: ${DB_USERNAME:alumora}
+    password: ${DB_PASSWORD:change_me}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  thymeleaf:
+    prefix: classpath:/templates/
+    suffix: .html
+    cache: false
+  mail:
+    host: ${SMTP_HOST:${MAIL_HOST:smtp.gmail.com}}
+    port: ${SMTP_PORT:${MAIL_PORT:587}}
+    username: ${SMTP_EMAIL:${MAIL_USERNAME:alumora.connect12@gmail.com}}
+    password: ${SMTP_PASSWORD:${MAIL_APP_PASSWORD:}}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+          connectiontimeout: 5000
+          timeout: 5000
+          writetimeout: 5000
+        transport:
+          protocol: smtp
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka/}
+    fetch-registry: true
+    register-with-eureka: true
+  instance:
+    prefer-ip-address: true
+    ip-address: 127.0.0.1
+
+alumora:
+  internal-api-key: ${INTERNAL_API_KEY:change_me_internal_key}
+  frontend-url: ${FRONTEND_URL:http://localhost:3000}
+  jwt:
+    public-key: ${JWT_PUBLIC_KEY_PATH:classpath:keys/public_key.pem}
+
+feign:
+  client:
+    config:
+      default:
+        connectTimeout: 3000
+        readTimeout: 5000
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  health:
+    mail:
+      enabled: false
+      # Actuator's MailHealthIndicator actively opens an SMTP connection on every /health
+      # check — a transient Gmail-side issue or a not-yet-configured app password would
+      # then report this whole service DOWN, even though its REST API and DB access (the
+      # in-app notification half of its job) are completely unaffected. That contradicts
+      # the graceful-degradation this service is built around everywhere else (EmailService
+      # catches and logs send failures rather than ever throwing) — found by actually
+      # running this against a placeholder MAIL_APP_PASSWORD, not by inspection.
