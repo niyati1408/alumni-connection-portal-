@@ -1,0 +1,116 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: false
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOrigins: "${CORS_ALLOWED_ORIGIN:http://localhost:3000}"
+            allowedMethods: [GET, POST, PUT, PATCH, DELETE, OPTIONS]
+            allowedHeaders: "*"
+            allowCredentials: true
+      routes:
+        - id: auth-service
+          uri: lb://AUTH-SERVICE
+          predicates:
+            - Path=/api/auth/**
+
+        - id: student-service
+          uri: lb://STUDENT-SERVICE
+          predicates:
+            - Path=/api/students/**
+
+        - id: alumni-service
+          uri: lb://ALUMNI-SERVICE
+          predicates:
+            - Path=/api/alumni/**
+
+        - id: connection-service
+          uri: lb://CONNECTION-SERVICE
+          predicates:
+            - Path=/api/connections/**
+
+        - id: chat-service-ws
+          uri: lb://CHAT-SERVICE
+          predicates:
+            - Path=/ws/chat/**
+
+        - id: chat-service-rest
+          uri: lb://CHAT-SERVICE
+          predicates:
+            - Path=/api/chat/**
+
+        - id: community-service
+          uri: lb://COMMUNITY-SERVICE
+          predicates:
+            - Path=/api/community/**
+
+        - id: event-service
+          uri: lb://EVENT-SERVICE
+          predicates:
+            - Path=/api/events/**
+
+        - id: notification-service
+          uri: lb://NOTIFICATION-SERVICE
+          predicates:
+            - Path=/api/notifications/**
+
+        - id: admin-service
+          uri: lb://ADMIN-SERVICE
+          predicates:
+            - Path=/api/admin/**
+
+        - id: public-statistics
+          uri: lb://ADMIN-SERVICE
+          predicates:
+            - Path=/api/public/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka/}
+    fetch-registry: true
+    register-with-eureka: true
+  instance:
+    prefer-ip-address: true
+    ip-address: 127.0.0.1
+
+alumora:
+  jwt:
+    public-key: ${JWT_PUBLIC_KEY_PATH:classpath:keys/public_key.pem}
+  security:
+    # Requests matching these patterns are forwarded without a JWT at the edge.
+    # Each target service still enforces its own authorization on top of this.
+    public-paths:
+      - /api/public/**
+      - /api/auth/send-otp
+      - /api/auth/verify-otp
+      - /api/auth/register
+      - /api/auth/login
+      - /api/auth/refresh
+      - /api/auth/verify-email
+      - /api/auth/forgot-password
+      - /api/auth/reset-password
+      - /api/notifications/test-email
+      - /api/notifications/test-email/**
+      - /actuator/**
+      # The WebSocket handshake can't carry an Authorization header (browsers/SockJS don't
+      # support that), so auth happens at the STOMP CONNECT frame instead, downstream in
+      # chat-service's own JwtChannelInterceptor — this was missing here entirely, which
+      # meant the edge filter rejected every chat connection attempt with 401 before it ever
+      # reached chat-service. Found only by actually driving a WebSocket client through the
+      # gateway, not by code review.
+      - /ws/chat/**
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
